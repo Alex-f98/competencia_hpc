@@ -19,7 +19,7 @@
 - Configurar una red para que los equipos se conecten.
 
 
-
+```bash
 ========================================================================================
                       ARQUITECTURA GENERAL DE UN CLÚSTER HPC     (A esto queremos llegar)
 ========================================================================================
@@ -56,7 +56,7 @@
             └────────────────────┴───────────────────┴─────────────┘
                Comunicación Inter-Nodo (MPI - Mensajería en Paralelo)
 ========================================================================================
-
+```
 Los nodos se encuentran en la RED_1 mientras que la red que mueve los datos pesados 
 se encuentra en la RED_2.
 

@@ -1,0 +1,20 @@
+
+users:
+  - name: brian
+    groups: sudo
+    shell: /bin/bash
+    sudo: ['ALL=(ALL) NOPASSWD:ALL']
+    passwd: '$6$bOHSpPKjj90B3Yww$i9DlU4Uqvs4.6jefUXxoDvefUHnC/IyrnWDnqFHQA1to5ch0u93DYAoYU/b4IXdtI6XCzETUFqMO.M2mEhBe./'
+
+
+    lock_passwd: false
+    ssh_authorized_keys:
+      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQC0tlhUW5PPs3W2o8DhM/Y+FkKmOldB33Ly7ItOptvUfYCJjU2KVKcoNSXXZYWGqY0OjmfSqCJLImVS3fUpFW4HfeWS2sXaQ0sEepgj2LKQ0vRPUtutRE/eGQzKUpF5gsLD+nVmxSrybTBfNQ7oYiPQBL3azfALzVkuvmqjdbXyWGbOAcygW/aAsVKj7w8xDSsmXaemBgYk96GJo2PbakQwXtoLT8RRNRqgLpkxYBECOYXAlPUYqk+PYo2ulMMrCXpJRUu8Z++rivSsDQwQUFO8AWrSTwT/mFOvVhvggWx8Mv5ASIu2ENmpbD4TecdpRwIAivdcJL8GH6vUKUkrkFMt7iySGmfPDXBYJ1Xq410OXJdNWH4kX3hKqUm9SiM9itxUHE1LdZhh5V7vC9gqIPTTbviFrUE+v4JGexvt78zgHGq+CTzIZrxqkhRHQjlgiG4gjJ7qkoQkE24rxybYZLZpe5Cf1yb+tbAqhHjL+HIfJVzlvWb+vGzO1BvOfIr78HeuDbKdAA4LDJmuhqPBRrTCLUzQD5EW0RBs4g/47/NjpFf3q+fEoHWMzwTihF7dDvxEq/oW1kqGRObfU69iSygTcoo4KMjogfvWUTT/qOUsz+mC0GRPjBh0BQGRhGHHxR6fmhFLAmysHNgg6PIlA6e81QMKKwZLLXw5RNT4gIij1Q== brian@gmail.com
+ssh_pwauth: true
+packages:
+  - qemu-guest-agent
+  - curl
+  - vim
+
+runcmd:
+  - systemctl enable --now qemu-guest-agent

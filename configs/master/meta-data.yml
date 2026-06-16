@@ -1,0 +1,4 @@
+instance-id: hpc-login-node-01
+local-hostname: hpc-login-node
+network:
+  config: disabled
