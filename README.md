@@ -141,5 +141,5 @@ Con el SSH listo y el almacenamiento compartido funcionando, ya puedes instalar 
 - Entre lo sugerido se menciono que estaría bueno hacer:
   - Crear y automatizarnos en crear scripts de testeo en todos los nodos, para verificar sus correctas configuraciones  o setear passwords
   - Optimizar/automatizar la instalación  de nodos creando (usar PXE)
-  - Ver que pasa si tenemos  que agregar algo nuevo, por ejemplo un nuevo nodo, que se debería hacer
+- Ver que pasa si tenemos  que agregar algo nuevo, por ejemplo un nuevo nodo, que se debería hacer
   - por ejemplo configurar todo con PXC, necesitarías DHCP y de ahí tendrías que configurar la red interna en etc/network/ y demás
