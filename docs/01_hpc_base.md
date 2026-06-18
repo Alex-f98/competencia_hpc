@@ -122,6 +122,27 @@ virsh net-autostart hpc-mgmt
         virsh start login-node
         ```
 
+      > En este paso para conectarme al nodo lo hago a traves de `virsh console login-node` pero si quieres conectarte por ssh necesitas configurar la la auntenticación
+      > para ello hay que hacerlo manualmente dentro de la máquina virtual.
+      > Una forma muy cabeza es:
+      > ```bash
+      > virsh console login-node
+      > # luego hay que modificar el archivo de configuración de ssh
+      > sudo nano /etc/ssh/sshd_config
+      > # Cambia la configuración de autenticación para permitir password
+      > PasswordAuthentication yes  #deberia estar en 'no' por defecto, esto se podrá solucionar con las configuraciones de cloud-init
+      > 
+      > # reinicia el servicio
+      > sudo systemctl restart sshd
+      > 
+      > # ahora puedes conectarte por ssh
+      > ssh brian@<ip_address>    #puedes ver la ip desde fuera de la vm con `virsh domifaddr login-node` o desde dentro de la vm con `ip -br a`
+      > # para salir de la consola
+      > exit
+      > ```
+
+    > La otra forma mas elegante es la siguiente:
+
     - Ahora hay que conectar la máquina a la red `hpc-mgmt`, para ello se podría usar Netplan pero por generalidad mejor usemos `systemd-networkd`:
     - habilitamos DHCP en la interfaz de red:
     ```bash
@@ -160,6 +181,22 @@ virsh net-autostart hpc-mgmt
     - Actualizamos el sistema y descargamos herramientas base
     ```bash
     sudo apt update && sudo apt upgrade -y
+    ```
+    > Nota: tambien se puede hacer todo esto con netplan, de echoi con el cloud init se genero aumeticamente una mini confg de netplan que se puede ver en `/etc/netplan/`
+    ```bash
+    ## Crear uno para hacer lo mismo que `10-static.network`
+    sudo nano /etc/netplan/02-hpc.yaml
+
+    network:
+      version: 2
+      ethernets:
+        enp7s0:
+          addresses:
+            - 192.168.20.1/24
+    ## las config netplan pueden convivir pero puede haber cosas raras si mas de una modifica una interfaz, podria configurar enp1s0  y la enp7s0 juntos, pero enp1s0 ya se configuro por defecto con cloud init
+
+    ## aplicar los cambios
+    sudo netplan apply
     ```
     > Nota: tmux es para sesiones de terminal persistentes, htop para monitoreo, gdisk para particionar, nfs-common para NFS, curl para descargar archivos, vim para editar archivos
 
