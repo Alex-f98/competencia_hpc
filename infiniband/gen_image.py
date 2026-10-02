@@ -62,7 +62,7 @@ print(df_malla)
 
 PATH_IMG  = "img/"
 
-
+# https://icl.utk.edu/files/print/2021/hpl-sc21.pdf
 
 
 # Configuración de colores profesionales

@@ -330,3 +330,32 @@ $$
 | **$2 \times 8$** (Horizontal) | **146.86 GFLOPS** | 148.79 GFLOPS | **+1.93 GFLOPS** | **83.03%** |
 | **$1 \times 16$** (Línea) | 141.09 GFLOPS | 142.42 GFLOPS | **+1.33 GFLOPS** | **79.48%** |
 
+
+---
+
+
+
+### Variando algoritmos de Broadcast (N = 82.128, NB=200, Q=P=4)
+
+
+| Algoritmo en HPL.dat | Identificador HPL | Tiempo de Ejecución | Rendimiento (GFLOPS) | Eficiencia Real |
+| :---: | :---: | :---: | :---: | :---: |
+| **1ringM** (Anillo Modificado) | **WR11R2R4** | **2,502.92 s (41.72 min)** | **147.55** | **82.34%** |
+| **2ring** (Doble Anillo) | WR12R2R4 | 2,505.16 s (41.75 min) | 147.42 | 82.27% |
+| **1ring** (Anillo Clásico) | WR10R2R4 | 2,511.58 s (41.86 min) | 147.04 | 82.05% |
+
+ref: https://www.netlib.org/benchmark/hpl/algorithm.html
+
+> 1ringM y 2ring son los competidores directos en topología de anillo, se supone que 2ring mejoraria mas si la grilla se vuelve mas grande (aqui solo usamos Q=4)
+
+
+---
+
+### Competencia
+
+Se realizaron compilaciones adicionales
+
+- mkl fue la mejor opccion
+- mkl para avx2 anduvo mejor debido a las ineficiencias de avx512, se compilo usando el flag -xSKYLAC=256 o algo asi ~
+- Se optimizó MPI, sacando el limite que habia para uso de la placa infiniband sin limite
+- Flags adicionales para
